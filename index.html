@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seja Colaborador | Comunidade Eucaristós</title>
+  <meta name="description" content="Seja um colaborador da Comunidade Eucaristós e ajude a sustentar a obra de evangelização." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vinho: #6b1d2a;
+      --vinho-escuro: #4a121c;
+      --dourado: #c9a24a;
+      --dourado-claro: #f3e7c6;
+      --creme: #fbf8f2;
+      --texto: #2b2422;
+      --cinza: #6f6560;
+      --raio: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; color: var(--texto); background: var(--creme); line-height: 1.65; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; line-height: 1.15; }
+    a { color: inherit; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    section { padding: 88px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 600; color: var(--dourado); margin-bottom: 12px; }
+    .titulo { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--vinho); margin-bottom: 18px; }
+    .sub { color: var(--cinza); max-width: 680px; }
+    .center { text-align: center; }
+    .center .sub { margin: 0 auto; }
+
+    .btn { display: inline-block; padding: 14px 30px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; border: none; cursor: pointer; font-size: 1rem; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+    .btn-dourado { background: var(--dourado); color: var(--vinho-escuro); }
+    .btn-vinho { background: var(--vinho); color: #fff; }
+    .btn-contorno { border: 2px solid var(--vinho); color: var(--vinho); background: transparent; }
+
+    /* Header */
+    header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 20px 0; }
+    header .container { display: flex; align-items: center; justify-content: space-between; }
+    header img { height: 54px; }
+    header nav a { color: #fff; text-decoration: none; margin-left: 26px; font-size: .92rem; opacity: .9; }
+    header nav a:hover { opacity: 1; color: var(--dourado-claro); }
+
+    /* Hero */
+    .hero { min-height: 92vh; display: flex; align-items: center; color: #fff; text-align: center;
+      background: radial-gradient(circle at 50% 30%, rgba(201,162,74,.25), transparent 55%),
+                  linear-gradient(160deg, var(--vinho) 0%, var(--vinho-escuro) 100%); }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 20px; }
+    .hero h1 span { color: var(--dourado); }
+    .hero p { max-width: 640px; margin: 0 auto 36px; font-size: 1.12rem; opacity: .92; }
+    .hero .versiculo { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem; color: var(--dourado-claro); margin-top: 48px; }
+
+    /* O que é */
+    .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .destaque { background: var(--vinho); color: #fff; border-radius: var(--raio); padding: 48px; position: relative; }
+    .destaque blockquote { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; line-height: 1.3; }
+    .destaque cite { display: block; margin-top: 18px; color: var(--dourado); font-style: normal; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; }
+    .lista-check { list-style: none; margin-top: 22px; }
+    .lista-check li { padding-left: 32px; position: relative; margin-bottom: 12px; }
+    .lista-check li::before { content: "✝"; position: absolute; left: 4px; color: var(--dourado); font-weight: 700; }
+
+    /* Impacto */
+    .impacto { background: #fff; }
+    .cards-impacto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; }
+    .card-impacto { background: var(--creme); border-radius: var(--raio); padding: 30px 24px; border-top: 4px solid var(--dourado); }
+    .card-impacto .icone { font-size: 2rem; margin-bottom: 14px; }
+    .card-impacto h3 { font-size: 1.4rem; color: var(--vinho); margin-bottom: 8px; }
+    .card-impacto p { color: var(--cinza); font-size: .95rem; }
+
+    /* Planos */
+    .planos { background: linear-gradient(180deg, var(--creme), var(--dourado-claro)); }
+    .grade-planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 52px; align-items: stretch; }
+    .plano { background: #fff; border-radius: var(--raio); padding: 38px 30px; display: flex; flex-direction: column; box-shadow: 0 8px 30px rgba(107,29,42,.08); position: relative; }
+    .plano.popular { border: 2px solid var(--dourado); transform: scale(1.03); }
+    .selo { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--dourado); color: var(--vinho-escuro); font-size: .75rem; font-weight: 600; padding: 5px 16px; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+    .plano h3 { font-size: 1.8rem; color: var(--vinho); }
+    .plano .valor { font-family: "Cormorant Garamond", serif; font-size: 2.6rem; font-weight: 700; color: var(--texto); margin: 14px 0 4px; }
+    .plano .valor small { font-family: "Inter", sans-serif; font-size: .9rem; font-weight: 400; color: var(--cinza); }
+    .plano .desc { color: var(--cinza); font-size: .95rem; margin-bottom: 20px; }
+    .plano ul { list-style: none; margin-bottom: 28px; flex: 1; }
+    .plano li { padding: 9px 0 9px 28px; border-bottom: 1px solid #f0e9dc; position: relative; font-size: .95rem; }
+    .plano li::before { content: "✓"; position: absolute; left: 0; color: var(--dourado); font-weight: 700; }
+    .plano .btn { text-align: center; }
+    .valor-livre { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; }
+    .valor-livre span { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; }
+    .valor-livre input { width: 100%; font-size: 1.4rem; padding: 8px 12px; border: 2px solid #eadfca; border-radius: 10px; font-family: inherit; }
+    .valor-livre input:focus { outline: none; border-color: var(--dourado); }
+
+    /* CTA final */
+    .cta { background: var(--vinho-escuro); color: #fff; text-align: center; }
+    .cta .titulo { color: #fff; }
+    .cta p { opacity: .85; max-width: 620px; margin: 0 auto 32px; }
+
+    footer { background: #2a0b10; color: #cbb9b4; padding: 40px 0; font-size: .9rem; }
+    footer .container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+    footer a { text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--dourado); }
+
+    @media (max-width: 900px) {
+      .duas-colunas, .grade-planos { grid-template-columns: 1fr; }
+      .cards-impacto { grid-template-columns: 1fr 1fr; }
+      .plano.popular { transform: none; }
+      header nav { display: none; }
+    }
+    @media (max-width: 540px) {
+      .cards-impacto { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="https://eucaristos.com.br/"><img src="https://eucaristos.com.br/images/logo.png" alt="Comunidade Eucaristós" /></a>
+      <nav>
+        <a href="#o-que-e">O que é</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#planos">Planos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Comunidade Eucaristós</p>
+      <h1>Seja um <span>Colaborador</span> da Obra</h1>
+      <p>Sua colaboração sustenta a missão de formar corações eucarísticos e levar Jesus a quem ainda não O conhece.</p>
+      <a href="#planos" class="btn btn-dourado">Quero colaborar</a>
+      <p class="versiculo">“Quem come minha carne e bebe o meu sangue, permanece em mim e eu nele.” — Jo 6,56</p>
+    </div>
+  </section>
+
+  <!-- O QUE É -->
+  <section id="o-que-e">
+    <div class="container duas-colunas">
+      <div>
+        <p class="eyebrow">O que é ser colaborador</p>
+        <h2 class="titulo">Fazer parte da missão, onde quer que você esteja</h2>
+        <p class="sub">O colaborador é alguém que abraça o carisma da Eucaristós e decide sustentar, com sua oração e sua contribuição mensal, a obra de evangelização da comunidade. Mesmo sem viver em comunidade, você se torna parte desta família.</p>
+        <ul class="lista-check">
+          <li>Você reza pela comunidade e a comunidade reza por você</li>
+          <li>Participa ativamente da missão de evangelizar</li>
+          <li>Recebe notícias e frutos da obra que ajuda a construir</li>
+          <li>Tem benefícios exclusivos de acordo com seu plano</li>
+        </ul>
+      </div>
+      <div class="destaque">
+        <blockquote>“A comunidade deve ser um despertar de santos.”</blockquote>
+        <cite>Comunidade Eucaristós</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section id="impacto" class="impacto">
+    <div class="container center">
+      <p class="eyebrow">O impacto da sua colaboração</p>
+      <h2 class="titulo">Sua doação se transforma em evangelização</h2>
+      <p class="sub">Cada contribuição sustenta a vida da comunidade e permite que a obra chegue a mais pessoas.</p>
+      <div class="cards-impacto">
+        <div class="card-impacto">
+          <div class="icone">🕊️</div>
+          <h3>Missões</h3>
+          <p>Viabiliza missões que levam o Evangelho a novos lugares e pessoas.</p>
+        </div>
+        <div class="card-impacto">
+          <div class="icone">🔥</div>
+          <h3>Juventude</h3>
+          <p>Apoia encontros e grupos que aproximam os jovens de Deus.</p>
+        </div>
+        <div class="card-impacto">
+          <div class="icone">⛪</div>
+          <h3>Formação</h3>
+          <p>Sustenta a formação vocacional de vocacionados, postulantes e discípulos.</p>
+        </div>
+        <div class="card-impacto">
+          <div class="icone">🏠</div>
+          <h3>Casa</h3>
+          <p>Mantém a estrutura das casas e a vida dos consagrados da comunidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos" class="planos">
+    <div class="container center">
+      <p class="eyebrow">Planos de colaboração</p>
+      <h2 class="titulo">Escolha como você quer colaborar</h2>
+      <p class="sub">Toda colaboração é preciosa. Escolha o plano que cabe no seu coração e no seu bolso.</p>
+
+      <div class="grade-planos">
+        <!-- Plano 1 -->
+        <div class="plano">
+          <h3>Semente</h3>
+          <div class="valor-livre">
+            <span>R$</span>
+            <input type="number" id="valorLivre" min="1" step="1" placeholder="Valor livre" aria-label="Valor mensal livre" />
+          </div>
+          <p class="desc">Valor mensal fixo, você escolhe</p>
+          <ul>
+            <li>Contribuição mensal no valor que desejar</li>
+            <li>Orações da comunidade pelas suas intenções</li>
+            <li>Notícias e frutos da obra</li>
+          </ul>
+          <a href="#" class="btn btn-contorno" data-plano="Semente">Quero ser Semente</a>
+        </div>
+
+        <!-- Plano 2 -->
+        <div class="plano popular">
+          <span class="selo">Mais escolhido</span>
+          <h3>Fruto</h3>
+          <p class="valor">R$ 50 <small>ou mais / mês</small></p>
+          <p class="desc">Para quem quer caminhar mais perto</p>
+          <ul>
+            <li>Tudo do plano Semente</li>
+            <li>Desconto na <strong>Eucaristore</strong></li>
+            <li>Desconto na <strong>Collinas</strong></li>
+          </ul>
+          <a href="#" class="btn btn-vinho" data-plano="Fruto">Quero ser Fruto</a>
+        </div>
+
+        <!-- Plano 3 -->
+        <div class="plano">
+          <h3>Colheita</h3>
+          <p class="valor">R$ 100 <small>ou mais / mês</small></p>
+          <p class="desc">Para quem abraça a obra de coração</p>
+          <ul>
+            <li>Tudo do plano Fruto</li>
+            <li>Desconto nos <strong>retiros</strong> da comunidade</li>
+          </ul>
+          <a href="#" class="btn btn-contorno" data-plano="Colheita">Quero ser Colheita</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta">
+    <div class="container">
+      <p class="eyebrow">Faça parte</p>
+      <h2 class="titulo">Seja uma Eucaristia para o mundo</h2>
+      <p>Sua generosidade permite que a obra continue despertando santos. Venha caminhar conosco.</p>
+      <a href="#planos" class="btn btn-dourado">Escolher meu plano</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>
+        <strong>Comunidade Eucaristós</strong><br />
+        Trav. Nossa Senhora da Penha, nº 26 — São Paulo/SP<br />
+        (11) 2291-3302 · contato@eucaristos.com.br
+      </div>
+      <div>
+        <a href="https://instagram.com/eucaristos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://web.facebook.com/eucaristos" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC4IjSZfGXlWku2_GrMrueQQ" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Piloto: os botões abrem um e-mail para a comunidade com o plano escolhido.
+    // Substituir pelo link de pagamento recorrente (ex.: Pix automático, Mercado Pago, PagSeguro) quando definido.
+    document.querySelectorAll("[data-plano]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var plano = btn.dataset.plano;
+        var valor = "";
+        if (plano === "Semente") {
+          var v = parseInt(document.getElementById("valorLivre").value, 10);
+          if (!v || v < 1) {
+            alert("Por favor, informe o valor mensal que deseja contribuir.");
+            document.getElementById("valorLivre").focus();
+            return;
+          }
+          valor = " - R$ " + v + "/mês";
+        }
+        var assunto = encodeURIComponent("Quero ser colaborador - Plano " + plano + valor);
+        var corpo = encodeURIComponent("Olá! Gostaria de me tornar colaborador da Comunidade Eucaristós no plano " + plano + valor + ".\n\nNome:\nTelefone:\nCidade:");
+        window.location.href = "mailto:contato@eucaristos.com.br?subject=" + assunto + "&body=" + corpo;
+      });
+    });
+  </script>
+</body>
+</html>
